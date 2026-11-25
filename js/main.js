@@ -9,6 +9,52 @@
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  // ---------- Cloudflare Turnstile on Formspree forms ----------
+  const contactForms = document.querySelectorAll('form[action^="https://formspree.io/"]');
+  if (contactForms.length) {
+    contactForms.forEach((form) => {
+      if (form.querySelector('.cf-turnstile')) return;
+
+      const widget = document.createElement('div');
+      widget.className = 'cf-turnstile';
+      widget.dataset.sitekey = '0x4AAAAAAGS7yhda3klDQwqq';
+      widget.dataset.action = 'contact';
+      widget.dataset.theme = 'auto';
+
+      const errorMessage = document.createElement('p');
+      errorMessage.setAttribute('role', 'alert');
+      errorMessage.hidden = true;
+      errorMessage.textContent = 'Please complete the security check before sending your enquiry.';
+      errorMessage.style.color = '#b91c1c';
+
+      const submitButton = form.querySelector('[type="submit"]');
+      if (submitButton) {
+        form.insertBefore(widget, submitButton);
+        form.insertBefore(errorMessage, submitButton);
+      } else {
+        form.append(widget, errorMessage);
+      }
+
+      // Require a Turnstile response for normal browser submissions. The form
+      // handler must also verify cf-turnstile-response server-side.
+      form.addEventListener('submit', (event) => {
+        const response = form.querySelector('[name="cf-turnstile-response"]');
+        if (!response || !response.value.trim()) {
+          event.preventDefault();
+          errorMessage.hidden = false;
+        } else {
+          errorMessage.hidden = true;
+        }
+      });
+    });
+
+    const turnstileScript = document.createElement('script');
+    turnstileScript.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    turnstileScript.async = true;
+    turnstileScript.defer = true;
+    document.head.appendChild(turnstileScript);
+  }
+
   // ---------- Mobile nav toggle ----------
   const navToggle = document.querySelector('.nav-toggle');
   const navEl = document.querySelector('.nav');
@@ -45,7 +91,7 @@
       ctx.fillRect(0, 0, width, height);
 
       // Draw characters
-ctx.fillStyle = '#1e293b'; // Dark slate color, visible on white
+      ctx.fillStyle = '#1e293b'; // Dark slate color, visible on white
       ctx.font = fontSize + 'px ui-monospace, monospace';
 
       for (let i = 0; i < drops.length; i++) {
