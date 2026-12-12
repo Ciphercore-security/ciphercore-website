@@ -1,0 +1,31 @@
+QUESTIONNAIRE SUBDOMAIN DEPLOYMENT
+
+1. In HostAfrica, create a subdomain:
+   questionnaire.ciphercoresecurity.co.za
+   Document root: the subdomain's public directory (for example public_html/questionnaire).
+
+2. In DNS, add a CNAME record:
+   Name/host: questionnaire
+   Target/value: the HostAfrica subdomain target shown in cPanel.
+   Keep the existing ciphercoresecurity.co.za DNS records unchanged.
+
+3. In GitHub repository settings, add Actions secrets:
+   HOSTAFRICA_FTP_HOST
+   HOSTAFRICA_FTP_USERNAME
+   HOSTAFRICA_FTP_PASSWORD
+   HOSTAFRICA_FTP_PORT (normally 21)
+   HOSTAFRICA_FTP_REMOTE_PATH (the subdomain document root)
+
+4. Merge the feature/questionnaire-subdomain branch into main.
+   The workflow deploys only questionnaire/ and does not delete other files.
+
+5. In HostAfrica/cPanel, set PHP 8.1+ and PDO_SQLITE.
+   Ensure the subdomain document root and data/ are writable by PHP.
+
+6. Before the public site is enabled, open the subdomain/admin.php once from your own
+   computer or a host with an approved setup IP. Generate a password hash, put it in
+   config.php as admin_hash, set admin_user if needed, and redeploy. Never deploy an
+   empty admin_hash.
+
+7. Verify HTTPS, submit a test response, sign in, export CSV, delete the test response,
+   and confirm the SQLite database cannot be downloaded.

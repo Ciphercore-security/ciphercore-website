@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website project questionnaire | CipherCore Security</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+:root{--bg:#eef3f8;--card:#fff;--ink:#0b1f41;--mute:#51647a;--line:#cdd9e5;--acc:#12376d;--acc-ink:#fff;--sky:#1f8fcb;--err:#b3261e;--ok:#1d7a4d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 56px;display:grid;grid-template-columns:240px 1fr;gap:32px}
+h1,h2{line-height:1.2;margin:0}h1{font-size:1.5rem;margin-bottom:6px}h2{font-size:1.3rem}
+aside p{color:var(--mute);margin:0 0 20px;font-size:.95rem}.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.brand img{width:54px;height:54px;border:1px solid var(--line);border-radius:12px;padding:5px}.brand strong{display:block}.brand span{color:var(--sky)}
+nav ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}nav li{padding:7px 0 7px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--mute)}
+nav li.done,nav li.cur{color:var(--ink)}nav li.cur{border-left-color:var(--acc);font-weight:600}
+main{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px}.lead{color:var(--mute);margin:6px 0 22px}
+.f{margin-bottom:18px}label,legend{display:block;font-weight:600;margin-bottom:5px;padding:0}.hint{color:var(--mute);font-size:.88rem;font-weight:400}
+fieldset{border:0;padding:0;margin:0 0 18px}input[type=text],input[type=email],input[type=tel],input[type=url],textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:96px;resize:vertical}.opt{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-weight:400}.opt input{margin-top:5px}
+.bad input,.bad textarea,.bad select{border-color:var(--err)}.msg{color:var(--err);font-size:.88rem;margin-top:4px}
+.bar{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+button{font:600 1rem system-ui,sans-serif;border-radius:6px;padding:11px 20px;cursor:pointer;border:1px solid var(--acc);background:var(--acc);color:var(--acc-ink)}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}button:disabled{opacity:.5}dl{margin:0}dt{font-weight:600;margin-top:12px}dd{margin:2px 0 0;color:var(--mute);white-space:pre-wrap}
+.ok{color:var(--ok);font-weight:600}.small{font-size:.88rem;color:var(--mute)}textarea.out{font-family:monospace;font-size:.82rem;min-height:180px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+footer{max-width:980px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-size:.88rem}
+@media(max-width:760px){.wrap{grid-template-columns:1fr;gap:16px}nav ol{display:flex;border-left:0;gap:4px}nav li{flex:1;height:5px;padding:0;margin:0;border:0;background:var(--line);font-size:0}nav li.done,nav li.cur{background:var(--acc)}main{padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+<div class="brand"><img src="assets/icon.png" alt="CipherCore Security logo"><div><strong>CipherCore Security</strong><span>Your Digital Shield</span></div></div>
+<h1>Website project questionnaire</h1>
+<p>Tell us about your business so we can build your website. It takes about 10 minutes.</p>
+<nav aria-label="Progress"><ol id="nav"></ol></nav>
+</aside>
+<main id="main" aria-live="polite"></main>
+</div>
+<footer>CipherCore Security. Your Digital Shield.</footer>
+<script>
+var ENDPOINT="submit.php",OWNER_EMAIL="";
+var steps=[
+{t:"Your business",d:"The basics we will use across the site.",f:[
+["company","Company name","text",{req:1}],["trading","Trading name (if different)","text"],["industry","What does your business do?","textarea",{req:1,h:"A sentence or two is fine."}],["tagline","Slogan or tagline (if you have one)","text"],["years","Year started","text"]]},
+{t:"Contact",d:"Who should we deal with, and what should show on the site?",f:[
+["name","Your full name","text",{req:1}],["email","Email address","email",{req:1}],["phone","Phone or WhatsApp number","tel",{req:1}],["address","Physical address","textarea",{h:"Leave blank if it should not appear."}],["hours","Opening hours","text"],["social","Social media links","textarea",{h:"Facebook, Instagram, LinkedIn, etc."}]]},
+{t:"Goals",d:"What the website needs to do for you.",f:[
+["goal","What should the website do for you?","checks",{req:1,o:["Show our services and get enquiries","Sell products online","Book appointments","Share information only","Something else"]}],["pages","Pages you want","checks",{o:["Home","About us","Services","Products or shop","Gallery","Blog or news","FAQ","Contact","Other"]}],["features","Features you need","checks",{o:["Contact form","WhatsApp chat button","Online payments","Booking system","Newsletter sign-up","Google Map","Client login area"]}],["audience","Who are your ideal customers?","textarea"],["likes","Websites you like (links)","textarea",{h:"Tell us what you like about each one."}]]},
+{t:"Branding",d:"So the site looks like your business.",f:[
+["logo","Do you have a logo?","radio",{req:1,o:["Yes","No, I need one","I want to update mine"]}],["colours","Brand colours","text",{h:"Names or hex codes."}],["fonts","Preferred fonts (if any)","text"],["style","Look and feel","checks",{o:["Modern and clean","Bold and colourful","Professional and corporate","Friendly and warm","Luxury","Technical"]}],["avoid","Anything you do not want","textarea"]]},
+{t:"Content",d:"The words and pictures for the site.",f:[
+["about","About your business","textarea",{h:"Your story and what makes you different."}],["services","Services or products you offer","textarea",{req:1,h:"One per line, with prices if they should be shown."}],["copy","Who writes the website text?","radio",{o:["I will supply it","Please write it for me","A mix of both"]}],["testimonials","Client reviews or testimonials to include","textarea"],["files","Link to your files","url",{h:"Do not send files through this page."}]]},
+{t:"Domain and launch",d:"Where the site will live and when you need it.",f:[
+["domain","Do you own a domain name?","radio",{req:1,o:["Yes","No, please register one","Not sure"]}],["domainname","Domain name (or names you would like)","text"],["hosting","Existing hosting or website","radio",{o:["I have hosting","I have an old website to replace","Nothing yet"]}],["deadline","Date you would like to launch","text"],["notes","Anything else we should know?","textarea"]]}
+];
+var cur=0,data={},main=document.getElementById("main"),nav=document.getElementById("nav");
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function drawNav(){nav.innerHTML=steps.concat([{t:"Review"}]).map(function(s,i){return '<li class="'+(i<cur?"done":i==cur?"cur":"")+'"'+(i==cur?' aria-current="step"':'')+'>'+s.t+'</li>'}).join("")}
+function field(f){var id=f[0],l=f[1],ty=f[2],o=f[3]||{},v=data[id],h=o.h?' <span class="hint">'+esc(o.h)+"</span>":"",req=o.req?' <span class="hint">(required)</span>':"";
+if(ty=="textarea")return '<div class="f" id="w-'+id+'"><label for="'+id+'">'+l+req+'</label>'+h+'<textarea id="'+id+'" name="'+id+'">'+esc(v)+"</textarea></div>";
+if(ty=="radio"||ty=="checks"){var cv=ty=="checks"?(v||[]):v,t=ty=="radio"?"radio":"checkbox";return '<fieldset class="f" id="w-'+id+'"><legend>'+l+req+'</legend>'+o.o.map(function(x){var on=ty=="checks"?cv.indexOf(x)>-1:cv==x;return '<label class="opt"><input type="'+t+'" name="'+id+'" value="'+esc(x)+'"'+(on?" checked":"")+'><span>'+esc(x)+"</span></label>"}).join("")+"</fieldset>"}
+return '<div class="f" id="w-'+id+'"><label for="'+id+'">'+l+req+'</label>'+h+'<input type="'+ty+'" id="'+id+'" name="'+id+'" value="'+esc(v)+'"></div>'}
+function read(){if(!steps[cur])return;steps[cur].f.forEach(function(f){var id=f[0],ty=f[2];if(ty=="radio"){var r=main.querySelector('input[name="'+id+'"]:checked');data[id]=r?r.value:""}else if(ty=="checks"){data[id]=[].map.call(main.querySelectorAll('input[name="'+id+'"]:checked'),function(x){return x.value})}else{var e=main.querySelector("#"+id);if(e)data[id]=e.value.trim()}})}
+function check(){var ok=true,first=null;main.querySelectorAll(".msg").forEach(function(m){m.remove()});main.querySelectorAll(".bad").forEach(function(m){m.classList.remove("bad")});steps[cur].f.forEach(function(f){var id=f[0],ty=f[2],o=f[3]||{},v=data[id],bad="";if(o.req&&(!v||!v.length))bad="This field is required.";else if(ty=="email"&&v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))bad="Enter a valid email address.";else if(ty=="url"&&v&&!/^https?:\/\/\S+$/.test(v))bad="Enter a full link starting with https://";if(bad){ok=false;var w=main.querySelector("#w-"+id);w.classList.add("bad");w.insertAdjacentHTML("beforeend",' <div class="msg" role="alert">'+bad+"</div>");if(!first)first=w}});if(first)first.scrollIntoView({behavior:"smooth",block:"center"});return ok}
+function render(){drawNav();var s=steps[cur];if(!s)return review();main.innerHTML='<h2>'+s.t+'</h2><p class="lead">'+s.d+"</p>"+s.f.map(field).join("")+'<div class="bar"><button type="button" class="ghost" id="back"'+(cur?"":" disabled")+">Back</button><button type=\"button\" id=\"next\">"+(cur==steps.length-1?"Review answers":"Next")+"</button></div>";document.getElementById("back").onclick=function(){read();cur--;render();scrollTo(0,0)};document.getElementById("next").onclick=function(){read();if(check()){cur++;render();scrollTo(0,0)}}}
+function summary(){var out=[];steps.forEach(function(s){out.push("== "+s.t+" ==");s.f.forEach(function(f){var v=data[f[0]];v=Array.isArray(v)?v.join(", "):v;out.push(f[1]+": "+(v||"-"))});out.push("")});return out.join("\n")}
+function review(){main.innerHTML='<h2>Review your answers</h2><p class="lead">Check everything looks right, then send it to us.</p><dl>'+steps.map(function(s){return s.f.map(function(f){var v=data[f[0]];v=Array.isArray(v)?v.join(", "):v;return "<dt>"+esc(f[1])+"</dt><dd>"+esc(v||"Not answered")+"</dd>"}).join("")}).join("")+'</dl><div class="bar"><button type="button" class="ghost" id="back">Edit answers</button><button type="button" id="send">Send answers</button></div>';document.getElementById("back").onclick=function(){cur=steps.length-1;render()};document.getElementById("send").onclick=send}
+async function send(){var b=document.getElementById("send");b.disabled=true;b.textContent="Sending…";var saved=false;try{var r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answers:data})});saved=r.ok}catch(e){saved=false}done(saved)}
+function done(saved){drawNav();var t=summary();if(saved)data={};main.innerHTML='<h2>'+ (saved?"Thank you, we have your answers":"One last step")+'</h2>'+ (saved?' <p class="ok">Your questionnaire was sent. We will be in touch shortly.</p>':'<p class="lead">This page could not send your answers automatically.</p><div class="row"><button type="button" id="copy">Copy answers</button><button type="button" id="dl" class="ghost">Download answers</button></div><textarea class="out" id="out" readonly>'+esc(t)+"</textarea>");if(!saved){document.getElementById("copy").onclick=function(){var o=document.getElementById("out");o.select();navigator.clipboard&&navigator.clipboard.writeText(t);this.textContent="Copied"};document.getElementById("dl").onclick=function(){var a=document.createElement("a");a.href="data:text/plain;charset=utf-8,"+encodeURIComponent(t);a.download="website-questionnaire.txt";a.click()}}}
+render();
+</script>
+</body>
+</html>
