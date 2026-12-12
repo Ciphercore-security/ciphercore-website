@@ -26,4 +26,4 @@ jobs:
         run: |
           test -n "$FTP_HOST" && test -n "$FTP_USERNAME" && test -n "$FTP_PASSWORD" && test -n "$FTP_REMOTE_PATH"
           PORT="${FTP_PORT:-21}"
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -p "$PORT" "$FTP_HOST" -e "set ftp:ssl-force false; mirror --reverse --verbose --exclude-glob .git --exclude-glob .github --exclude-glob questionnaire --exclude-glob v2 --exclude-glob CNAME --exclude-glob .gitignore ./ \"$FTP_REMOTE_PATH\"; bye"
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" -p "$PORT" "$FTP_HOST" -e "set ftp:ssl-force false; mirror --reverse --verbose --exclude-glob .git --exclude-glob .github --exclude-glob questionnaire --exclude-glob CNAME --exclude-glob .gitignore ./ \"$FTP_REMOTE_PATH\"; bye"
