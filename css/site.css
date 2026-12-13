@@ -447,8 +447,11 @@ button[type="submit"]:hover { background: var(--brand-dark); transform: translat
 @keyframes statusPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
 @media (max-width: 900px) {
+  .nav { min-width: 0; gap: 12px; }
+  .brand { min-width: 0; flex: 1 1 0; }
   .nav-links { display: none; }
   .nav-toggle { display: block; }
+  .nav-cta { flex: 0 0 auto; }
   .nav.menu-open .nav-links { display: flex; position: absolute; top: 100%; left: 0; right: 0; background: rgba(10, 18, 38, 0.98); flex-direction: column; padding: 20px 24px; border-bottom: 1px solid rgba(78, 195, 240, 0.2); gap: 16px; }
   .hero-grid { grid-template-columns: 1fr; gap: 48px; }
   .hero-visual { max-width: 320px; margin: 0 auto; }

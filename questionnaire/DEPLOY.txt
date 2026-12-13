@@ -3,11 +3,9 @@ QUESTIONNAIRE SUBDOMAIN DEPLOYMENT
 If the questionnaire subdomain does not resolve, use
 https://ciphercoresecurity.co.za/questionnaire/ instead. This static version is
 published with the main website and sends completed answers through the site's
-existing Formspree form. The PHP-backed subdomain submits every answer to the
-same Formspree form and saves a local copy. Configure the Formspree form to
-notify info@ciphercoresecurity.co.za. Both paths use the configured Cloudflare
-Turnstile site key. Add questionnaire.ciphercoresecurity.co.za to the allowed
-hostnames for that Turnstile key.
+existing Formspree form. The questionnaire on either host submits every answer
+directly to that same Formspree form. Configure the form to notify
+info@ciphercoresecurity.co.za and allow submissions from both site hostnames.
 
 1. In HostAfrica, create a subdomain:
    questionnaire.ciphercoresecurity.co.za

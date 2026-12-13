@@ -42,8 +42,6 @@ try {
     out(500, ['ok' => false]);
 }
 
-if (trim((string)($in['cf-turnstile-response'] ?? '')) === '') out(422, ['ok' => false]);
-
 $endpoint = $cfg['formspree_endpoint'] ?? '';
 if (!filter_var($endpoint, FILTER_VALIDATE_URL) || !str_starts_with($endpoint, 'https://formspree.io/f/')) {
     error_log('questionnaire: Formspree endpoint is not configured');
@@ -58,7 +56,6 @@ $fields = [
     'company' => $str('company'),
     'phone' => $str('phone'),
     '_subject' => 'New website questionnaire: ' . preg_replace('/[\r\n]+/', ' ', $str('company')),
-    'cf-turnstile-response' => trim((string)$in['cf-turnstile-response']),
 ];
 foreach ($labels as $id => [$section, $label]) {
     $value = $clean[$id] ?? '-';
