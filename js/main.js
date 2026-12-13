@@ -125,8 +125,8 @@
   if (terminalBody && !reduceMotion) {
     const lines = [
       { prompt: '$', cmd: 'ciphercore --status', out: '→ PROTECTED · 0 threats active', cls: 'ok' },
-      { prompt: '$', cmd: 'ciphercore --mission', out: '→ Making cybersecurity make sense.', cls: 'hl' },
-      { prompt: '$', cmd: 'ciphercore --training', out: '→ Awareness · Phishing · Refreshers', cls: 'ok' }
+      { prompt: '$', cmd: 'ciphercore --mission', out: '→ Building useful, secure technology.', cls: 'hl' },
+      { prompt: '$', cmd: 'ciphercore --services', out: '→ Software · Cybersecurity · IT Support', cls: 'ok' }
     ];
     let currentLine = 0;
 
@@ -203,5 +203,5 @@
 
   // ---------- Console easter egg ----------
   console.log('%c🔒 CipherCore Security', 'color:#4EC3F0; font-size:14px; font-weight:bold;');
-  console.log('%cCyber awareness training — info@ciphercoresecurity.co.za', 'color:#64748b; font-size:12px;');
+  console.log('%cSoftware · Cybersecurity · IT Services — info@ciphercoresecurity.co.za', 'color:#64748b; font-size:12px;');
 })();
