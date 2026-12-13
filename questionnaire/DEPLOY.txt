@@ -1,11 +1,11 @@
 QUESTIONNAIRE SUBDOMAIN DEPLOYMENT
 
 If the questionnaire subdomain does not resolve, use
-https://ciphercoresecurity.co.za/questionnaire/ instead. This static version is
-published with the main website and sends completed answers through the site's
-existing Formspree form. The questionnaire on either host submits every answer
-directly to that same Formspree form. Configure the form to notify
-info@ciphercoresecurity.co.za and allow submissions from both site hostnames.
+https://ciphercoresecurity.co.za/questionnaire/ instead. The static version is published with the main website. It posts answers to the
+PHP endpoint at questionnaire.ciphercoresecurity.co.za, which stores the
+response in its configured database and forwards an email notification through
+Formspree when configured. The PHP endpoint must be deployed and reachable over
+HTTPS before the static questionnaire can save responses.
 
 1. In HostAfrica, create a subdomain:
    questionnaire.ciphercoresecurity.co.za
@@ -27,13 +27,22 @@ info@ciphercoresecurity.co.za and allow submissions from both site hostnames.
    subdomain" workflow succeeds; it uploads questionnaire/ only and does not
    delete other files.
 
-5. In HostAfrica/cPanel, set PHP 8.1+ and PDO_SQLITE.
-   Ensure the subdomain document root and data/ are writable by PHP.
+5. In HostAfrica/cPanel, set PHP 8.1+ and enable PDO_SQLITE, or enable PDO_MYSQL
+   and configure a dedicated database and user. The defaults use SQLite;
+   MySQL settings can be supplied in config.local.php or through the
+   QUESTIONNAIRE_DB_DSN, QUESTIONNAIRE_DB_USER, and QUESTIONNAIRE_DB_PASS
+   environment variables. For MySQL, import schema.mysql.sql and create a
+   restricted database user. Ensure data/ is writable when using SQLite.
 
-6. Before the public site is enabled, open the subdomain/admin.php once from your own
-   computer or a host with an approved setup IP. Generate a password hash, put it in
-   config.php as admin_hash, set admin_user if needed, and redeploy. Never deploy an
-   empty admin_hash.
+6. Generate an admin password hash locally through XAMPP's admin.php setup
+   page or PHP's password_hash() function. Set it and any database credentials
+   in config.local.php on the PHP host (upload that file securely; it is not
+   included in the repository deployment). Never deploy an empty admin_hash or
+   commit database credentials.
 
-7. Verify HTTPS, submit a test response, sign in, export CSV, delete the test response,
-   and confirm the SQLite database cannot be downloaded.
+7. Verify HTTPS, submit a test response, sign in, export CSV, and delete the
+   test response. If using SQLite, confirm its database file cannot be
+   downloaded.
+
+For local MySQL/XAMPP setup, follow XAMPP_SETUP.txt. For SQLite deployments,
+confirm the SQLite database cannot be downloaded.
