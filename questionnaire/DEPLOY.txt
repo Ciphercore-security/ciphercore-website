@@ -1,5 +1,11 @@
 QUESTIONNAIRE SUBDOMAIN DEPLOYMENT
 
+If the questionnaire subdomain does not resolve, use
+https://ciphercoresecurity.co.za/questionnaire/ instead. This static version is
+published with the main website and sends completed answers through the site's
+existing Formspree form. The PHP-backed subdomain still requires the DNS and
+HostAfrica setup below.
+
 1. In HostAfrica, create a subdomain:
    questionnaire.ciphercoresecurity.co.za
    Document root: the subdomain's public directory (for example public_html/questionnaire).

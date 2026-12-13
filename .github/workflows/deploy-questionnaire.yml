@@ -22,7 +22,10 @@ jobs:
           FTP_PORT: ${{ secrets.HOSTAFRICA_FTP_PORT }}
           FTP_REMOTE_PATH: ${{ secrets.HOSTAFRICA_FTP_REMOTE_PATH }}
         run: |
-          test -n "$FTP_HOST" && test -n "$FTP_USERNAME" && test -n "$FTP_PASSWORD"
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "::notice::HostAfrica FTP secrets are not configured; skipping questionnaire subdomain deployment. The GitHub Pages questionnaire remains available at /questionnaire/."
+            exit 0
+          fi
           PORT="${FTP_PORT:-21}"
           REMOTE_PATH="${FTP_REMOTE_PATH:-.}"
           lftp -e "set ftp:ssl-force false; open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" -p \"$PORT\" \"$FTP_HOST\"; mirror --reverse --verbose questionnaire/ \"$REMOTE_PATH\"; bye"

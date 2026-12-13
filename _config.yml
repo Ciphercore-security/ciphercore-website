@@ -1,0 +1,2 @@
+exclude:
+  - questionnaire/*.php
