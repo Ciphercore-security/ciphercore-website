@@ -1,5 +1,5 @@
 Options -Indexes
 
-<FilesMatch "^(config|lib|labels)\.php$">
+<FilesMatch "^(config(\.local)?|lib|labels)\.php$">
   Require all denied
 </FilesMatch>

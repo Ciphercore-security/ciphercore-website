@@ -1,0 +1,45 @@
+LOCAL XAMPP DATABASE SETUP
+
+The questionnaire stores responses through submit.php. MySQL is used here for
+XAMPP; the deployed PHP app can keep using SQLite or use MySQL by setting the
+same database configuration on its host.
+
+1. Install XAMPP with PHP 8.1 or later and the PDO MySQL extension. Start
+   Apache and MySQL from the XAMPP Control Panel.
+
+2. Copy the repository's questionnaire/ folder into:
+   C:\xampp\htdocs\questionnaire
+   Open http://localhost/questionnaire/ to use the local questionnaire.
+
+3. Open http://localhost/phpmyadmin, select the Import tab, and import
+   questionnaire/schema.mysql.sql. It creates the questionnaire_db database
+   and responses table. In phpMyAdmin's SQL tab, create a restricted user with
+   a unique password (replace the placeholder with your own password):
+
+   CREATE USER 'questionnaire_app'@'localhost'
+     IDENTIFIED BY 'CHOOSE_A_LONG_RANDOM_PASSWORD';
+   GRANT SELECT, INSERT, UPDATE, DELETE
+     ON questionnaire_db.* TO 'questionnaire_app'@'localhost';
+   FLUSH PRIVILEGES;
+
+4. Copy config.local.example.php to config.local.php. Set db_pass to the same
+   password used when creating the MySQL user. Keep formspree_endpoint empty for local
+   testing so test responses are not emailed externally. The local override
+   is ignored by Git and blocked from web access.
+
+5. Visit http://localhost/questionnaire/admin.php. Because admin_hash is empty,
+   the local-only setup page lets you generate a password hash. Copy that hash
+   into config.local.php as admin_hash, then reload admin.php and sign in.
+   Use a password with at least 12 characters.
+
+6. Submit a test questionnaire, then confirm it appears in the admin area and
+   is included in Download CSV. Delete the test response afterward.
+
+For production, do not use the example database password or commit
+config.local.php. Configure a dedicated database user and credentials on the
+PHP host, enable PDO MySQL, and set config.local.php (or the
+QUESTIONNAIRE_DB_DSN, QUESTIONNAIRE_DB_USER, and QUESTIONNAIRE_DB_PASS
+environment variables) on that host. The public static questionnaire posts to
+https://questionnaire.ciphercoresecurity.co.za/submit.php; deploy the PHP
+endpoint there and allow the website origins listed in config.php. The domain
+must have HTTPS and the subdomain DNS must point to the PHP host.
