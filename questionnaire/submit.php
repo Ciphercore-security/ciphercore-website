@@ -37,19 +37,58 @@ try {
     $st = $pdo->prepare('SELECT COUNT(*) FROM responses WHERE ip_hash = ? AND created_at > ?');
     $st->execute([$ip, gmdate('c', time() - 3600)]);
     if ((int)$st->fetchColumn() >= 10) out(429, ['ok' => false]);
-
-    $st = $pdo->prepare('INSERT INTO responses (created_at, ip_hash, company, name, email, phone, answers) VALUES (?,?,?,?,?,?,?)');
-    $st->execute([gmdate('c'), $ip, $str('company'), $str('name'), $str('email'), $str('phone'), json_encode($clean, JSON_UNESCAPED_UNICODE)]);
 } catch (Throwable $ex) {
     error_log('questionnaire: ' . $ex->getMessage());
     out(500, ['ok' => false]);
 }
 
-if (filter_var($cfg['notify_email'] ?? '', FILTER_VALIDATE_EMAIL)) {
-    $labels = require __DIR__ . '/labels.php';
-    $body = '';
-    foreach ($labels as $id => [$sec, $label]) $body .= $label . ': ' . show($clean[$id] ?? '-') . "\n";
-    $subject = 'New website questionnaire: ' . preg_replace('/[\r\n]+/', ' ', $str('company'));
-    @mail($cfg['notify_email'], $subject, $body, 'Reply-To: ' . $str('email') . "\r\nContent-Type: text/plain; charset=UTF-8");
+if (trim((string)($in['cf-turnstile-response'] ?? '')) === '') out(422, ['ok' => false]);
+
+$endpoint = $cfg['formspree_endpoint'] ?? '';
+if (!filter_var($endpoint, FILTER_VALIDATE_URL) || !str_starts_with($endpoint, 'https://formspree.io/f/')) {
+    error_log('questionnaire: Formspree endpoint is not configured');
+    out(503, ['ok' => false]);
 }
+
+$labels = require __DIR__ . '/labels.php';
+$body = '';
+$fields = [
+    'name' => $str('name'),
+    'email' => $str('email'),
+    'company' => $str('company'),
+    'phone' => $str('phone'),
+    '_subject' => 'New website questionnaire: ' . preg_replace('/[\r\n]+/', ' ', $str('company')),
+    'cf-turnstile-response' => trim((string)$in['cf-turnstile-response']),
+];
+foreach ($labels as $id => [$section, $label]) {
+    $value = $clean[$id] ?? '-';
+    $fields[$section . ' - ' . $label] = show($value ?: '-');
+    $body .= $label . ': ' . show($value ?: '-') . "\n";
+}
+
+$fields['message'] = $body;
+$context = stream_context_create([
+    'http' => [
+        'method' => 'POST',
+        'header' => "Accept: application/json\r\nContent-Type: application/x-www-form-urlencoded\r\n",
+        'content' => http_build_query($fields),
+        'timeout' => 20,
+        'ignore_errors' => true,
+    ],
+]);
+$response = @file_get_contents($endpoint, false, $context);
+$statusLine = $http_response_header[0] ?? '';
+if ($response === false || !preg_match('/\s2\d\d\s/', $statusLine)) {
+    error_log('questionnaire: Formspree submission failed (' . ($statusLine ?: (error_get_last()['message'] ?? 'connection error')) . ')');
+    out(503, ['ok' => false]);
+}
+
+try {
+    $st = $pdo->prepare('INSERT INTO responses (created_at, ip_hash, company, name, email, phone, answers) VALUES (?,?,?,?,?,?,?)');
+    $st->execute([gmdate('c'), $ip, $str('company'), $str('name'), $str('email'), $str('phone'), json_encode($clean, JSON_UNESCAPED_UNICODE)]);
+} catch (Throwable $ex) {
+    error_log('questionnaire: Formspree accepted response, but local storage failed: ' . $ex->getMessage());
+    out(500, ['ok' => false]);
+}
+
 out(200, ['ok' => true]);

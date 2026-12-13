@@ -59,9 +59,16 @@
   const navToggle = document.querySelector('.nav-toggle');
   const navEl = document.querySelector('.nav');
   if (navToggle && navEl) {
-    navToggle.addEventListener('click', () => navEl.classList.toggle('menu-open'));
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.addEventListener('click', () => {
+      const isOpen = navEl.classList.toggle('menu-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
     navEl.querySelectorAll('.nav-links a').forEach(a => {
-      a.addEventListener('click', () => navEl.classList.remove('menu-open'));
+      a.addEventListener('click', () => {
+        navEl.classList.remove('menu-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
     });
   }
 

@@ -3,8 +3,11 @@ QUESTIONNAIRE SUBDOMAIN DEPLOYMENT
 If the questionnaire subdomain does not resolve, use
 https://ciphercoresecurity.co.za/questionnaire/ instead. This static version is
 published with the main website and sends completed answers through the site's
-existing Formspree form. The PHP-backed subdomain still requires the DNS and
-HostAfrica setup below.
+existing Formspree form. The PHP-backed subdomain submits every answer to the
+same Formspree form and saves a local copy. Configure the Formspree form to
+notify info@ciphercoresecurity.co.za. Both paths use the configured Cloudflare
+Turnstile site key. Add questionnaire.ciphercoresecurity.co.za to the allowed
+hostnames for that Turnstile key.
 
 1. In HostAfrica, create a subdomain:
    questionnaire.ciphercoresecurity.co.za
@@ -22,8 +25,9 @@ HostAfrica setup below.
    HOSTAFRICA_FTP_PORT (normally 21)
    HOSTAFRICA_FTP_REMOTE_PATH (the subdomain document root)
 
-4. Merge the feature/questionnaire-subdomain branch into main.
-   The workflow deploys only questionnaire/ and does not delete other files.
+4. Merge or push these changes to main. Confirm the "Deploy questionnaire
+   subdomain" workflow succeeds; it uploads questionnaire/ only and does not
+   delete other files.
 
 5. In HostAfrica/cPanel, set PHP 8.1+ and PDO_SQLITE.
    Ensure the subdomain document root and data/ are writable by PHP.
