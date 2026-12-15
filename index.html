@@ -313,12 +313,13 @@
         </div>
         <div class="form-row">
           <label for="service">What are you interested in?</label>
-          <select id="service" name="service">
-            <option>Software development</option>
-            <option>Cybersecurity solutions</option>
-            <option>Cybersecurity awareness training</option>
-            <option>IT support and services</option>
-            <option>Not sure yet — let's talk</option>
+          <select id="service" name="service" required>
+            <option value="" disabled selected>Select an option</option>
+            <option value="Software development">Software development</option>
+            <option value="Cybersecurity solutions">Cybersecurity solutions</option>
+            <option value="Cybersecurity awareness training">Cybersecurity awareness training</option>
+            <option value="IT support and services">IT support and services</option>
+            <option value="Not sure yet — let's talk">Not sure yet — let's talk</option>
           </select>
         </div>
         <div class="form-row">
