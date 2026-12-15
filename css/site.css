@@ -245,10 +245,6 @@ p { color: var(--ink-2); }
 }
 
 .terminal-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid rgba(78, 195, 240, 0.15); background: rgba(0, 0, 0, 0.4); }
-.terminal-bar span { width: 10px; height: 10px; border-radius: 50%; }
-.terminal-bar span:nth-child(1) { background: #ff5f57; }
-.terminal-bar span:nth-child(2) { background: #febc2e; }
-.terminal-bar span:nth-child(3) { background: #28c840; }
 .terminal-title { margin-left: 10px; color: #6f80a5; font-size: 11px; }
 
 .terminal-body { padding: 16px 18px; color: #94a3b8; line-height: 1.9; min-height: 130px; }
