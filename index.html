@@ -25,13 +25,13 @@
 <header class="site-header">
   <div class="nav">
     <a href="#" class="brand">
-      <img src="logo.jpg.jpeg" alt="CipherCore Security logo" class="brand-logo">
+      <img src="logo.jpg.jpeg" alt="CipherCore Security logo" class="brand-logo" width="1280" height="1280">
       <span>CipherCore Security</span>
     </a>
 
-    <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation">☰</button>
 
-    <nav class="nav-links">
+    <nav class="nav-links" id="site-navigation">
       <a href="#services">Services</a>
       <a href="#about">About</a>
       <a href="#resources">Resources</a>
@@ -64,7 +64,7 @@
     </div>
 
     <div class="hero-visual">
-      <img src="logo.jpg.jpeg" alt="CipherCore Security" class="hero-logo">
+      <img src="logo.jpg.jpeg" alt="CipherCore Security" class="hero-logo" width="1280" height="1280">
     </div>
   </div>
 </section>
@@ -300,6 +300,10 @@
       </div>
 
       <form action="https://formspree.io/f/mdeaywbo" method="POST">
+        <div class="honeypot" aria-hidden="true">
+          <label for="contact-website">Leave this field empty</label>
+          <input type="text" id="contact-website" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
         <div class="form-row">
           <label for="name">Name</label>
           <input type="text" id="name" name="name" required>
@@ -323,6 +327,7 @@
           <textarea id="message" name="message" required></textarea>
         </div>
         <button type="submit">Send enquiry</button>
+        <p class="form-consent">We use your details to respond to your enquiry. See our <a href="privacy.html">privacy notice</a>.</p>
       </form>
     </div>
   </div>
@@ -343,6 +348,7 @@
         <a href="#about">About</a>
         <a href="#resources">Resources</a>
         <a href="#contact">Contact</a>
+        <a href="privacy.html">Privacy notice</a>
       </div>
 
       <div class="footer-col">
