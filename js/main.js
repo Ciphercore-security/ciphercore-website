@@ -208,7 +208,4 @@
     statNums.forEach(el => observer.observe(el));
   }
 
-  // ---------- Console easter egg ----------
-  console.log('%c🔒 CipherCore Security', 'color:#4EC3F0; font-size:14px; font-weight:bold;');
-  console.log('%cSoftware · Cybersecurity · IT Services — info@ciphercoresecurity.co.za', 'color:#64748b; font-size:12px;');
 })();
