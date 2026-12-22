@@ -7,11 +7,20 @@ on:
     paths:
       - 'questionnaire/**'
 
+permissions:
+  contents: read
+
+concurrency:
+  group: questionnaire-production-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Install FTP client
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
       - name: Upload questionnaire
@@ -28,4 +37,4 @@ jobs:
           fi
           PORT="${FTP_PORT:-21}"
           REMOTE_PATH="${FTP_REMOTE_PATH:-.}"
-          lftp -e "set ftp:ssl-force false; open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" -p \"$PORT\" \"$FTP_HOST\"; mirror --reverse --verbose questionnaire/ \"$REMOTE_PATH\"; bye"
+          lftp -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate true; open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" -p \"$PORT\" \"$FTP_HOST\"; mirror --reverse --verbose questionnaire/ \"$REMOTE_PATH\"; bye"

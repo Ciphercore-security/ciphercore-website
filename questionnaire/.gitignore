@@ -1,3 +1,4 @@
 /data/responses.sqlite
 /data/responses.sqlite-shm
 /data/responses.sqlite-wal
+/config.local.php

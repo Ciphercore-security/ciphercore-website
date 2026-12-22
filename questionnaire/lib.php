@@ -18,6 +18,12 @@ function db(array $cfg): PDO {
         seen INTEGER NOT NULL DEFAULT 0,
         answers TEXT NOT NULL
     )');
+    $pdo->exec('CREATE TABLE IF NOT EXISTS admin_login_attempts (
+        ip_hash TEXT NOT NULL,
+        attempted_at INTEGER NOT NULL
+    )');
+    $pdo->exec('CREATE INDEX IF NOT EXISTS admin_login_attempts_ip_time
+        ON admin_login_attempts (ip_hash, attempted_at)');
     return $pdo;
 }
 

@@ -11,6 +11,8 @@ header('Cross-Origin-Opener-Policy: same-origin');
 header('Cross-Origin-Resource-Policy: same-origin');
 header('X-Permitted-Cross-Domain-Policies: none');
 header('X-XSS-Protection: 0');
+header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'");
+header('Cache-Control: no-store');
 
 function out(int $code, array $d): never {
     http_response_code($code);
@@ -24,9 +26,10 @@ if ($raw === false || strlen($raw) > 120000) out(413, ['ok' => false]);
 $in = json_decode($raw, true);
 if (!is_array($in) || !is_array($in['answers'] ?? null)) out(400, ['ok' => false]);
 
+$labels = require __DIR__ . '/labels.php';
 $clean = [];
 foreach ($in['answers'] as $k => $v) {
-    if (!is_string($k) || !preg_match('/^[a-z]{2,20}$/', $k) || count($clean) >= 60) continue;
+    if (!is_string($k) || !array_key_exists($k, $labels) || count($clean) >= 60) continue;
     if (is_array($v)) {
         $v = array_slice(array_map(fn($x) => cut((string)$x, 200), array_filter($v, 'is_string')), 0, 30);
     } elseif (is_string($v)) {
@@ -51,12 +54,22 @@ try {
 }
 
 $endpoint = $cfg['formspree_endpoint'] ?? '';
-if (!filter_var($endpoint, FILTER_VALIDATE_URL) || !str_starts_with($endpoint, 'https://formspree.io/f/')) {
+$endpointParts = is_string($endpoint) ? parse_url($endpoint) : false;
+if (!is_string($endpoint)
+    || !filter_var($endpoint, FILTER_VALIDATE_URL)
+    || !is_array($endpointParts)
+    || ($endpointParts['scheme'] ?? '') !== 'https'
+    || strtolower((string)($endpointParts['host'] ?? '')) !== 'formspree.io'
+    || !preg_match('~^/f/[A-Za-z0-9]+$~D', (string)($endpointParts['path'] ?? ''))
+    || isset($endpointParts['user'])
+    || isset($endpointParts['pass'])
+    || isset($endpointParts['port'])
+    || isset($endpointParts['query'])
+    || isset($endpointParts['fragment'])) {
     error_log('questionnaire: Formspree endpoint is not configured');
     out(503, ['ok' => false]);
 }
 
-$labels = require __DIR__ . '/labels.php';
 $body = '';
 $fields = [
     'name' => $str('name'),
@@ -79,6 +92,13 @@ $context = stream_context_create([
         'content' => http_build_query($fields),
         'timeout' => 20,
         'ignore_errors' => true,
+        'follow_location' => 0,
+        'max_redirects' => 0,
+        'protocol_version' => 1.1,
+    ],
+    'ssl' => [
+        'verify_peer' => true,
+        'verify_peer_name' => true,
     ],
 ]);
 $response = @file_get_contents($endpoint, false, $context);
