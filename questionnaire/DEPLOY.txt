@@ -30,10 +30,13 @@ info@ciphercoresecurity.co.za and allow submissions from both site hostnames.
 5. In HostAfrica/cPanel, set PHP 8.1+ and PDO_SQLITE.
    Ensure the subdomain document root and data/ are writable by PHP.
 
-6. Before the public site is enabled, open the subdomain/admin.php once from your own
-   computer or a host with an approved setup IP. Generate a password hash, put it in
-   config.php as admin_hash, set admin_user if needed, and redeploy. Never deploy an
-   empty admin_hash.
+6. Before enabling the admin area, generate a password hash with PHP on a trusted
+   machine (for example: php -r 'echo password_hash("YOUR-PASSWORD",
+   PASSWORD_DEFAULT), PHP_EOL;'). Store admin_user and admin_hash in an untracked
+   config.local.php on the server, or set QUESTIONNAIRE_ADMIN_USER and
+   QUESTIONNAIRE_ADMIN_HASH in the hosting environment. Never put the password hash
+   in tracked config.php. The first-run generator is loopback-only and cannot be
+   opened remotely. Direct requests for config.local.php are denied by .htaccess.
 
 7. Verify HTTPS, submit a test response, sign in, export CSV, delete the test response,
    and confirm the SQLite database cannot be downloaded.

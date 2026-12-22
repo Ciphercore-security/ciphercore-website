@@ -15,7 +15,18 @@ header('X-Permitted-Cross-Domain-Policies: none');
 header('X-XSS-Protection: 0');
 header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests");
 header('Cache-Control: no-store');
-session_set_cookie_params(['httponly' => true, 'samesite' => 'Strict', 'secure' => !empty($_SERVER['HTTPS'])]);
+header('Pragma: no-cache');
+ini_set('session.use_strict_mode', '1');
+ini_set('session.use_only_cookies', '1');
+$isHttps = isset($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off';
+$isLocalDevelopment = PHP_SAPI === 'cli-server'
+    && in_array((string)($_SERVER['REMOTE_ADDR'] ?? ''), ['127.0.0.1', '::1'], true);
+session_set_cookie_params([
+    'httponly' => true,
+    'samesite' => 'Strict',
+    'secure' => $isHttps || !$isLocalDevelopment,
+    'path' => '/',
+]);
 session_start();
 if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(16));
 $csrf = $_SESSION['csrf'];
@@ -36,16 +47,51 @@ if (($cfg['admin_hash'] ?? '') === '') {
     }
     $out='';
     if ($post && strlen((string)($_POST['pw'] ?? '')) >= 12) {
-        $out='<p>Copy this into <b>config.php</b>:</p><p><code style="word-break:break-all">'.e(password_hash($_POST['pw'], PASSWORD_DEFAULT)).'</code></p>';
+        $out='<p>Save this as <b>config.local.php</b>:</p><pre><code>&lt;?php return [\'admin_hash\' =&gt; \''.e(password_hash($_POST['pw'], PASSWORD_DEFAULT)).'\'];</code></pre>';
     } elseif ($post) $out='<p class="e">Use at least 12 characters.</p>';
     page('Setup','<div class="c"><h1>First-time setup</h1><form method="post"><input type="hidden" name="csrf" value="'.e($csrf).'"><input type="password" name="pw" autocomplete="new-password"> <button>Generate hash</button></form>'.$out.'</div>');
 }
 
-if ($post && isset($_POST['logout'])) { $_SESSION=[]; session_destroy(); header('Location: admin.php'); exit; }
+if ($post && isset($_POST['logout'])) {
+    $_SESSION = [];
+    if (ini_get('session.use_cookies')) {
+        $cookie = session_get_cookie_params();
+        setcookie(session_name(), '', [
+            'expires' => time() - 42000,
+            'path' => $cookie['path'],
+            'domain' => $cookie['domain'],
+            'secure' => $cookie['secure'],
+            'httponly' => $cookie['httponly'],
+            'samesite' => $cookie['samesite'] ?? 'Strict',
+        ]);
+    }
+    session_destroy();
+    header('Location: admin.php', true, 303);
+    exit;
+}
 if ($post && isset($_POST['user'])) {
-    $ok=hash_equals((string)$cfg['admin_user'],(string)$_POST['user']) && password_verify((string)($_POST['pass'] ?? ''),$cfg['admin_hash']);
-    if ($ok) { session_regenerate_id(true); $_SESSION['in']=true; $_SESSION['csrf']=bin2hex(random_bytes(16)); header('Location: admin.php'); exit; }
-    sleep(2); $err='Wrong username or password.';
+    $pdo = db($cfg);
+    $ipHash = hash_hmac('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? ''), (string)$cfg['admin_hash']);
+    $now = time();
+    $pdo->prepare('DELETE FROM admin_login_attempts WHERE attempted_at < ?')->execute([$now - 86400]);
+    $attempts = $pdo->prepare('SELECT COUNT(*) FROM admin_login_attempts WHERE ip_hash = ? AND attempted_at > ?');
+    $attempts->execute([$ipHash, $now - 900]);
+    if ((int)$attempts->fetchColumn() >= 5) {
+        $err = 'Too many sign-in attempts. Try again later.';
+    } else {
+        $ok = hash_equals((string)$cfg['admin_user'], (string)$_POST['user'])
+            && password_verify((string)($_POST['pass'] ?? ''), (string)$cfg['admin_hash']);
+        if ($ok) {
+            $pdo->prepare('DELETE FROM admin_login_attempts WHERE ip_hash = ?')->execute([$ipHash]);
+            session_regenerate_id(true);
+            $_SESSION['in'] = true;
+            $_SESSION['csrf'] = bin2hex(random_bytes(16));
+            header('Location: admin.php', true, 303);
+            exit;
+        }
+        $pdo->prepare('INSERT INTO admin_login_attempts (ip_hash, attempted_at) VALUES (?, ?)')->execute([$ipHash, $now]);
+        $err = 'Wrong username or password.';
+    }
 }
 if (empty($_SESSION['in'])) page('Sign in','<div class="c" style="max-width:380px;margin:40px auto"><img src="assets/logo.jpg.jpeg" alt="CipherCore Security" style="display:block;width:210px;max-width:70%;margin:0 auto 8px"><h1 style="text-align:center">Owner sign in</h1>'.(isset($err)?'<p class="e">'.e($err).'</p>':'').'<form method="post"><p><input name="user" placeholder="Username" autocomplete="username" style="width:100%"></p><p><input type="password" name="pass" placeholder="Password" autocomplete="current-password" style="width:100%"></p><input type="hidden" name="csrf" value="'.e($csrf).'"><button>Sign in</button></form></div>',false);
 
@@ -56,7 +102,7 @@ if (isset($_GET['csv'])) {
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="questionnaire-responses.csv"');
     $f=fopen('php://output','w'); fwrite($f,"\xEF\xBB\xBF");
-    $safe=fn($v)=>preg_match('/^[=+\-@\t\r]/',(string)$v)?"'".$v:(string)$v;
+    $safe=fn($v)=>preg_match('/^[\x00-\x20]*[=+\-@]/',(string)$v)?"'".$v:(string)$v;
     fputcsv($f,array_merge(['ID','Submitted'],array_map(fn($l)=>$l[1],array_values($labels))));
     foreach($pdo->query('SELECT * FROM responses ORDER BY id DESC') as $r){$a=json_decode($r['answers'],true)?:[];$row=[$r['id'],$r['created_at']];foreach($labels as $id=>$_)$row[]=$safe(show($a[$id]??''));fputcsv($f,$row);}
     exit;
