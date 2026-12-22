@@ -13,8 +13,11 @@
 h1,h2{line-height:1.2;margin:0;color:var(--ink)}h1{font-size:2rem;margin-bottom:10px}h2{font-size:1.5rem}
 aside p{color:var(--mute);margin:0 0 26px;font-size:1.12rem;line-height:1.8}.brand{display:flex;align-items:center;gap:16px;margin-bottom:40px}
 .brand img{width:80px;height:80px;border:1px solid var(--line);border-radius:14px;padding:6px;background:#fff}.brand strong{display:block;font-size:1.25rem;line-height:1.25}.brand span{color:var(--sky);font-size:1.1rem}
-.logo-shell{position:relative;flex:none}.christmas-hat{position:absolute;z-index:2;top:-22px;left:-16px;width:58px;height:46px;transform:rotate(-14deg);filter:drop-shadow(0 3px 2px rgba(0,0,0,.28));pointer-events:none}.hat-cap{position:absolute;left:7px;top:5px;width:44px;height:34px;background:#e52b36;clip-path:polygon(8% 88%,68% 0,100% 76%,92% 96%);border-radius:8px}.hat-band{position:absolute;left:3px;bottom:2px;width:48px;height:12px;border-radius:7px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08)}.hat-pom{position:absolute;right:-2px;top:1px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.logo-shell{position:relative;flex:none}.christmas-hat{position:absolute;z-index:2;top:-22px;left:-16px;width:58px;height:46px;transform:rotate(-14deg);transform-origin:50% 100%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.28));pointer-events:none;display:none}.hat-cap{position:absolute;left:7px;top:5px;width:44px;height:34px;background:#e52b36;clip-path:polygon(8% 88%,68% 0,100% 76%,92% 96%);border-radius:8px}.hat-band{position:absolute;left:3px;bottom:2px;width:48px;height:12px;border-radius:7px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08)}.hat-pom{position:absolute;right:-2px;top:1px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+body.christmas-season .christmas-hat{display:block;animation:questionnaire-hat-rock 2.4s ease-in-out infinite}
 .snow-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1000;pointer-events:none}
+@keyframes questionnaire-hat-rock{0%,100%{transform:rotate(-26deg) translate(-2px,2px)}50%{transform:rotate(-2deg) translate(3px,-4px)}}
+@media(prefers-reduced-motion:reduce){body.christmas-season .christmas-hat{animation:none}}
 nav ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}nav li{padding:7px 0 7px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--mute)}
 nav li.done,nav li.cur{color:var(--ink)}nav li.cur{border-left-color:var(--acc);font-weight:600}
 main{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:40px}.lead{color:var(--mute);margin:8px 0 28px;font-size:1.12rem}
@@ -80,7 +83,9 @@ function done(saved,errorText){drawNav();var t=summary();if(saved)data={};main.i
 render();
 
 (function(){
-  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var christmasSeason=new Date().getMonth()===11;
+  document.body.classList.toggle("christmas-season",christmasSeason);
+  if(!christmasSeason||(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches))return;
   var canvas=document.createElement("canvas");
   canvas.className="snow-canvas";
   canvas.setAttribute("aria-hidden","true");

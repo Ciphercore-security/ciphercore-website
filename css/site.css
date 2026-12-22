@@ -60,6 +60,11 @@ a { color: inherit; text-decoration: none; }
   height: 100%;
   z-index: 49;
   pointer-events: none;
+  display: none;
+}
+
+body.christmas-season .snow-canvas {
+  display: block;
 }
 
 .brand-logo-wrap,
@@ -77,13 +82,31 @@ a { color: inherit; text-decoration: none; }
   height: auto;
   z-index: 1;
   transform: rotate(16deg);
+  transform-origin: 50% 100%;
+  visibility: hidden;
   pointer-events: none;
+}
+
+body.christmas-season .santa-hat {
+  visibility: visible;
+  animation: santa-hat-rock 2.4s ease-in-out infinite;
+}
+
+@keyframes santa-hat-rock {
+  0%, 100% { transform: rotate(4deg) translate(-2px, 2px); }
+  50% { transform: rotate(28deg) translate(3px, -4px); }
 }
 
 .hero-logo-wrap .santa-hat {
   top: -30px;
   right: -19px;
   width: clamp(58px, 10vw, 82px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.christmas-season .santa-hat {
+    animation: none;
+  }
 }
 
 section {
