@@ -4,6 +4,8 @@
 
 (function () {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const christmasSeason = new Date().getMonth() === 11;
+  document.body.classList.toggle('christmas-season', christmasSeason);
 
   // ---------- Footer year ----------
   const yearEl = document.getElementById('year');
@@ -128,7 +130,7 @@
   }
 
   const snowCanvas = document.getElementById('snowCanvas');
-  if (snowCanvas && !reduceMotion) {
+  if (snowCanvas && christmasSeason && !reduceMotion) {
     const snowContext = snowCanvas.getContext('2d');
     let snowWidth, snowHeight, flakes, snowRafId = null;
 
