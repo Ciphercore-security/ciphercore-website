@@ -139,33 +139,43 @@
       snowCanvas.width = snowWidth * ratio;
       snowCanvas.height = snowHeight * ratio;
       snowContext.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const count = Math.min(140, Math.max(40, Math.round(snowWidth / 9)));
+      const count = Math.min(110, Math.max(45, Math.round(snowWidth / 14)));
       flakes = Array.from({ length: count }, () => ({
         x: Math.random() * snowWidth,
         y: Math.random() * snowHeight,
-        radius: Math.random() * 2 + 1,
+        size: Math.random() * 10 + 12,
         speed: Math.random() * 1.1 + 0.5,
-        drift: Math.random() * 0.6 - 0.3
+        drift: Math.random() * 0.6 - 0.3,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.015,
+        opacity: Math.random() * 0.35 + 0.45
       }));
     }
 
     function drawSnow() {
       snowContext.clearRect(0, 0, snowWidth, snowHeight);
-      snowContext.fillStyle = 'rgba(255, 255, 255, 0.78)';
+      snowContext.fillStyle = '#fff';
       snowContext.shadowColor = 'rgba(15, 23, 42, 0.35)';
       snowContext.shadowBlur = 3;
+      snowContext.textAlign = 'center';
+      snowContext.textBaseline = 'middle';
       flakes.forEach((flake) => {
-        snowContext.beginPath();
-        snowContext.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-        snowContext.fill();
+        snowContext.save();
+        snowContext.globalAlpha = flake.opacity;
+        snowContext.translate(flake.x, flake.y);
+        snowContext.rotate(flake.angle);
+        snowContext.font = `${flake.size}px Arial, sans-serif`;
+        snowContext.fillText('❄', 0, 0);
+        snowContext.restore();
+        flake.angle += flake.spin;
         flake.y += flake.speed;
         flake.x += flake.drift;
-        if (flake.y > snowHeight + flake.radius) {
-          flake.y = -flake.radius;
+        if (flake.y > snowHeight + flake.size) {
+          flake.y = -flake.size;
           flake.x = Math.random() * snowWidth;
         }
-        if (flake.x < -flake.radius) flake.x = snowWidth + flake.radius;
-        if (flake.x > snowWidth + flake.radius) flake.x = -flake.radius;
+        if (flake.x < -flake.size) flake.x = snowWidth + flake.size;
+        if (flake.x > snowWidth + flake.size) flake.x = -flake.size;
       });
       snowRafId = requestAnimationFrame(drawSnow);
     }
