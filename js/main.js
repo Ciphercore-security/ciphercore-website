@@ -127,6 +127,66 @@
     start();
   }
 
+  const snowCanvas = document.getElementById('snowCanvas');
+  if (snowCanvas && !reduceMotion) {
+    const snowContext = snowCanvas.getContext('2d');
+    let snowWidth, snowHeight, flakes, snowRafId = null;
+
+    function resizeSnow() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      snowWidth = window.innerWidth;
+      snowHeight = window.innerHeight;
+      snowCanvas.width = snowWidth * ratio;
+      snowCanvas.height = snowHeight * ratio;
+      snowContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const count = Math.min(140, Math.max(40, Math.round(snowWidth / 9)));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * snowWidth,
+        y: Math.random() * snowHeight,
+        radius: Math.random() * 2 + 1,
+        speed: Math.random() * 1.1 + 0.5,
+        drift: Math.random() * 0.6 - 0.3
+      }));
+    }
+
+    function drawSnow() {
+      snowContext.clearRect(0, 0, snowWidth, snowHeight);
+      snowContext.fillStyle = 'rgba(255, 255, 255, 0.78)';
+      snowContext.shadowColor = 'rgba(15, 23, 42, 0.35)';
+      snowContext.shadowBlur = 3;
+      flakes.forEach((flake) => {
+        snowContext.beginPath();
+        snowContext.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        snowContext.fill();
+        flake.y += flake.speed;
+        flake.x += flake.drift;
+        if (flake.y > snowHeight + flake.radius) {
+          flake.y = -flake.radius;
+          flake.x = Math.random() * snowWidth;
+        }
+        if (flake.x < -flake.radius) flake.x = snowWidth + flake.radius;
+        if (flake.x > snowWidth + flake.radius) flake.x = -flake.radius;
+      });
+      snowRafId = requestAnimationFrame(drawSnow);
+    }
+
+    function startSnow() {
+      if (!snowRafId) snowRafId = requestAnimationFrame(drawSnow);
+    }
+
+    function stopSnow() {
+      if (snowRafId) {
+        cancelAnimationFrame(snowRafId);
+        snowRafId = null;
+      }
+    }
+
+    window.addEventListener('resize', resizeSnow);
+    document.addEventListener('visibilitychange', () => document.hidden ? stopSnow() : startSnow());
+    resizeSnow();
+    startSnow();
+  }
+
   // ---------- Terminal typing ----------
   const terminalBody = document.querySelector('.terminal-body');
   if (terminalBody && !reduceMotion) {

@@ -9,10 +9,16 @@
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
   <header class="site-header">
     <div class="nav">
       <a href="/" class="brand">
         <img src="logo.jpg.jpeg" alt="" class="brand-logo" width="1280" height="1280">
+        <svg class="santa-hat" viewBox="0 0 34 28" aria-hidden="true">
+          <path d="M4 20C8 10 15 4 25 3c-1 7 1 12 6 16l-2 4H5z" fill="#dc2626"/>
+          <path d="M4 19c7-2 18-2 27 0l1 4c-9 2-19 2-29 0z" fill="#fff"/>
+          <circle cx="25" cy="3.5" r="3" fill="#fff"/>
+        </svg>
         <span>CipherCore Security</span>
       </a>
       <a href="/" class="nav-cta">Back to main site</a>
@@ -47,8 +53,6 @@
       <p>© <span id="year"></span> CipherCore Security</p>
     </div>
   </footer>
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>
