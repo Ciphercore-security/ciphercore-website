@@ -221,7 +221,7 @@
       healthResultLevel.dataset.level = level.toLowerCase().replace(' ', '-');
       healthResultScore.textContent = `${score} ${score === 1 ? 'Point' : 'Points'} — ${level.toUpperCase()}`;
       healthResultMessage.textContent = message;
-      healthResultWhatsapp.href = `https://wa.me/?text=${encodeURIComponent(whatsappMessage)}`;
+      healthResultWhatsapp.href = `https://wa.me/27647611244?text=${encodeURIComponent(whatsappMessage)}`;
       healthResult.hidden = false;
       healthResult.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
     });
