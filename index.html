@@ -17,24 +17,17 @@
 <meta property="og:image" content="https://ciphercoresecurity.co.za/logo.jpg.jpeg">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="stylesheet" href="css/site.css?v=106">
+<link rel="stylesheet" href="css/site.css?v=109">
 
 </head>
 <body>
 
 <canvas id="siteCanvas" class="site-canvas" aria-hidden="true"></canvas>
-<canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
-
 <header class="site-header">
   <div class="nav">
     <a href="#" class="brand">
       <span class="brand-logo-wrap">
         <img src="logo.jpg.jpeg" alt="CipherCore Security logo" class="brand-logo" width="1280" height="1280">
-        <svg class="santa-hat" viewBox="0 0 34 28" aria-hidden="true">
-          <path d="M4 20C8 10 15 4 25 3c-1 7 1 12 6 16l-2 4H5z" fill="#dc2626"/>
-          <path d="M4 19c7-2 18-2 27 0l1 4c-9 2-19 2-29 0z" fill="#fff"/>
-          <circle cx="25" cy="3.5" r="3" fill="#fff"/>
-        </svg>
       </span>
       <span>CipherCore Security</span>
     </a>
@@ -60,8 +53,8 @@
       <h1>Technology that works. Security that lasts.</h1>
       <p class="lede">CipherCore Security helps businesses build, protect, and maintain their technology with software development, cybersecurity solutions, and practical IT support — including cybersecurity awareness training.</p>
       <div class="hero-ctas">
-        <a href="#services" class="btn btn-primary">Explore our services</a>
-        <a href="#contact" class="btn btn-secondary">Talk to our team</a>
+        <a href="#cyber-health-check" class="btn btn-primary">Get Free Cyber Health Check</a>
+        <a href="#contact" class="btn btn-secondary">Book Training</a>
       </div>
 
       <div class="terminal">
@@ -75,11 +68,6 @@
     <div class="hero-visual">
       <div class="hero-logo-wrap">
         <img src="logo.jpg.jpeg" alt="CipherCore Security" class="hero-logo" width="1280" height="1280">
-        <svg class="santa-hat" viewBox="0 0 34 28" aria-hidden="true">
-          <path d="M4 20C8 10 15 4 25 3c-1 7 1 12 6 16l-2 4H5z" fill="#dc2626"/>
-          <path d="M4 19c7-2 18-2 27 0l1 4c-9 2-19 2-29 0z" fill="#fff"/>
-          <circle cx="25" cy="3.5" r="3" fill="#fff"/>
-        </svg>
       </div>
     </div>
   </div>
@@ -213,7 +201,10 @@
           </span>
           Cybersecurity Solutions
         </h3>
-        <p>Vulnerability assessments, cybersecurity awareness training, and network hardening to help protect your people and systems.</p>
+        <div class="service-description">
+          <p>Vulnerability assessments, cybersecurity awareness training, and network hardening to help protect your people and systems.</p>
+          <a href="#contact" class="btn btn-primary">Book Free Risk Assessment</a>
+        </div>
       </div>
 
       <div class="value-row">
@@ -221,15 +212,105 @@
           <span class="row-icon">
             <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7V12L15.5 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           </span>
-          IT Support &amp; Services
+          IT Support &amp; Maintenance
         </h3>
-        <p>Responsive tech support, system setup, maintenance, and consulting to keep your technology working smoothly.</p>
+        <div class="service-description">
+          <p>Responsive tech support, system setup, maintenance, and consulting to keep your technology working smoothly.</p>
+          <a href="#contact" class="btn btn-primary">Get IT Support Now</a>
+        </div>
       </div>
 
     </div>
   </div>
 </section>
 
+<!-- ============ FREE CYBER HEALTH CHECK ============ -->
+<section id="cyber-health-check" class="health-check-section" aria-labelledby="health-check-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// Free cyber health check</span>
+      <h2 id="health-check-heading">How exposed is your business?</h2>
+      <p>Answer 5 quick questions to get an instant risk score.</p>
+    </div>
+
+    <form id="cyber-health-form" class="health-check-form">
+      <fieldset class="health-question">
+        <legend>1. Do all your staff use a different password for work email and personal accounts?</legend>
+        <div class="health-options">
+          <label><input type="radio" name="q1" value="0" required> <span>Yes</span></label>
+          <label><input type="radio" name="q1" value="1"> <span>No</span></label>
+          <label><input type="radio" name="q1" value="1"> <span>Not sure</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="health-question">
+        <legend>2. Do you have 2FA turned ON for email, banking and admin accounts?</legend>
+        <div class="health-options">
+          <label><input type="radio" name="q2" value="0" required> <span>Yes</span></label>
+          <label><input type="radio" name="q2" value="1"> <span>No</span></label>
+          <label><input type="radio" name="q2" value="1"> <span>Not sure</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="health-question">
+        <legend>3. Have you trained your staff on phishing in the last 6 months?</legend>
+        <div class="health-options">
+          <label><input type="radio" name="q3" value="0" required> <span>Yes</span></label>
+          <label><input type="radio" name="q3" value="1"> <span>No</span></label>
+          <label><input type="radio" name="q3" value="1"> <span>Not sure</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="health-question">
+        <legend>4. Do you back up your business data automatically every week?</legend>
+        <div class="health-options">
+          <label><input type="radio" name="q4" value="0" required> <span>Yes</span></label>
+          <label><input type="radio" name="q4" value="1"> <span>No</span></label>
+          <label><input type="radio" name="q4" value="1"> <span>Not sure</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="health-question">
+        <legend>5. Do you have a plan for what to do in the first 1 hour if you get hacked?</legend>
+        <div class="health-options">
+          <label><input type="radio" name="q5" value="0" required> <span>Yes</span></label>
+          <label><input type="radio" name="q5" value="1"> <span>No</span></label>
+          <label><input type="radio" name="q5" value="1"> <span>Not sure</span></label>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="health-submit">Show my risk score</button>
+    </form>
+
+    <div id="health-check-result" class="health-result" role="status" aria-live="polite" hidden>
+      <span id="health-result-level" class="health-result-level"></span>
+      <h3 id="health-result-score"></h3>
+      <p id="health-result-message"></p>
+      <a id="health-result-whatsapp" class="btn btn-whatsapp" href="https://wa.me/?text=Hi%20CipherCore%2C%20I%27ve%20completed%20the%20free%20Cyber%20Health%20Check." target="_blank" rel="noopener">Book on WhatsApp</a>
+      <button type="button" id="health-check-reset" class="health-reset">Take it again</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials-section" aria-labelledby="testimonials-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">// Client feedback</span>
+      <h2 id="testimonials-heading">Trusted to build, protect, and support</h2>
+    </div>
+    <div class="testimonial-grid">
+      <blockquote class="testimonial">
+        <p>“CipherCore trained our 40 staff...”</p>
+        <cite>Training client</cite>
+      </blockquote>
+      <blockquote class="testimonial">
+        <p>“The practical guidance made our technology and security decisions much easier to understand.”</p>
+        <cite>Business client</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
 
 <!-- ============ CTA ============ -->
 <section class="cta-banner">
@@ -334,8 +415,10 @@
             <option>Select Desired Option</option>
             <option>Software development</option>
             <option>Cybersecurity solutions</option>
+            <option>Free cyber health check</option>
+            <option>Free risk assessment</option>
             <option>Cybersecurity awareness training</option>
-            <option>IT support and services</option>
+            <option>IT support and maintenance</option>
             <option>Not sure yet — let's talk</option>
           </select>
         </div>
@@ -382,6 +465,13 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=3"></script>
+<a class="whatsapp-float" href="https://wa.me/?text=Hi%20CipherCore%2C%20I%27d%20like%20to%20find%20out%20about%20your%20services." target="_blank" rel="noopener" aria-label="Chat with CipherCore on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16.1 3A12.9 12.9 0 0 0 5.2 22.4L3.5 29l6.8-1.7A13 13 0 1 0 16.1 3Zm7.6 18.5c-.3.9-1.8 1.7-2.5 1.8-.7.1-1.5.2-2.5-.1-.6-.2-1.3-.4-2.3-.9a10.7 10.7 0 0 1-4.9-4.3c-.5-.8-.8-1.8-.9-2.8 0-1.5.8-2.8 1.1-3.2.3-.4.7-.5 1-.5h.7c.2 0 .5-.1.8.6l1 2.4c.1.3.2.6 0 .9l-.5.8c-.2.3-.4.5-.2.9.2.4.8 1.4 1.7 2.2 1.2 1 2.1 1.3 2.5 1.5.3.1.5.1.7-.1l1-1.2c.3-.3.5-.3.8-.2l2.3 1.1c.3.2.6.3.7.5.1.2.1.8-.1 1.6Z"/>
+  </svg>
+  <span>WhatsApp</span>
+</a>
+
+<script src="js/main.js?v=108"></script>
 </body>
 </html>

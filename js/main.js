@@ -127,76 +127,6 @@
     start();
   }
 
-  const snowCanvas = document.getElementById('snowCanvas');
-  if (snowCanvas && !reduceMotion) {
-    const snowContext = snowCanvas.getContext('2d');
-    let snowWidth, snowHeight, flakes, snowRafId = null;
-
-    function resizeSnow() {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      snowWidth = window.innerWidth;
-      snowHeight = window.innerHeight;
-      snowCanvas.width = snowWidth * ratio;
-      snowCanvas.height = snowHeight * ratio;
-      snowContext.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const count = Math.min(110, Math.max(45, Math.round(snowWidth / 14)));
-      flakes = Array.from({ length: count }, () => ({
-        x: Math.random() * snowWidth,
-        y: Math.random() * snowHeight,
-        size: Math.random() * 10 + 12,
-        speed: Math.random() * 1.1 + 0.5,
-        drift: Math.random() * 0.6 - 0.3,
-        angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.015,
-        opacity: Math.random() * 0.35 + 0.45
-      }));
-    }
-
-    function drawSnow() {
-      snowContext.clearRect(0, 0, snowWidth, snowHeight);
-      snowContext.fillStyle = '#fff';
-      snowContext.shadowColor = 'rgba(15, 23, 42, 0.35)';
-      snowContext.shadowBlur = 3;
-      snowContext.textAlign = 'center';
-      snowContext.textBaseline = 'middle';
-      flakes.forEach((flake) => {
-        snowContext.save();
-        snowContext.globalAlpha = flake.opacity;
-        snowContext.translate(flake.x, flake.y);
-        snowContext.rotate(flake.angle);
-        snowContext.font = `${flake.size}px Arial, sans-serif`;
-        snowContext.fillText('❄', 0, 0);
-        snowContext.restore();
-        flake.angle += flake.spin;
-        flake.y += flake.speed;
-        flake.x += flake.drift;
-        if (flake.y > snowHeight + flake.size) {
-          flake.y = -flake.size;
-          flake.x = Math.random() * snowWidth;
-        }
-        if (flake.x < -flake.size) flake.x = snowWidth + flake.size;
-        if (flake.x > snowWidth + flake.size) flake.x = -flake.size;
-      });
-      snowRafId = requestAnimationFrame(drawSnow);
-    }
-
-    function startSnow() {
-      if (!snowRafId) snowRafId = requestAnimationFrame(drawSnow);
-    }
-
-    function stopSnow() {
-      if (snowRafId) {
-        cancelAnimationFrame(snowRafId);
-        snowRafId = null;
-      }
-    }
-
-    window.addEventListener('resize', resizeSnow);
-    document.addEventListener('visibilitychange', () => document.hidden ? stopSnow() : startSnow());
-    resizeSnow();
-    startSnow();
-  }
-
   // ---------- Terminal typing ----------
   const terminalBody = document.querySelector('.terminal-body');
   if (terminalBody && !reduceMotion) {
@@ -247,6 +177,62 @@
     }
 
     typeLine();
+  }
+
+  // ---------- Free Cyber Health Check ----------
+  const healthForm = document.getElementById('cyber-health-form');
+  const healthResult = document.getElementById('health-check-result');
+  const healthResultLevel = document.getElementById('health-result-level');
+  const healthResultScore = document.getElementById('health-result-score');
+  const healthResultMessage = document.getElementById('health-result-message');
+  const healthResultWhatsapp = document.getElementById('health-result-whatsapp');
+  const healthReset = document.getElementById('health-check-reset');
+
+  if (healthForm && healthResult) {
+    healthForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const answers = [...healthForm.querySelectorAll('input[type="radio"]:checked')];
+      if (answers.length !== 5) {
+        healthForm.reportValidity();
+        return;
+      }
+
+      const score = answers.reduce((total, answer) => total + Number(answer.value), 0);
+      let level;
+      let message;
+      let whatsappMessage;
+
+      if (score <= 1) {
+        level = 'Low risk';
+        message = "Well done! You're ahead of most SA businesses. Book a free refresher to stay safe.";
+        whatsappMessage = 'Hi CipherCore, I scored low risk on the free Cyber Health Check. I would like to book a free refresher.';
+      } else if (score <= 3) {
+        level = 'Medium risk';
+        message = 'You have gaps hackers love. One click could cost you. Book a CipherCore Awareness Session.';
+        whatsappMessage = 'Hi CipherCore, I scored medium risk on the free Cyber Health Check. I would like to book a CipherCore Awareness Session.';
+      } else {
+        level = 'High risk';
+        message = 'URGENT: Your business is exposed. Book a Free Risk Assessment with CipherCore this week.';
+        whatsappMessage = 'Hi CipherCore, I scored high risk on the free Cyber Health Check. I would like to book a Free Risk Assessment this week.';
+      }
+
+      healthResultLevel.textContent = `${level} · ${score} out of 5 points`;
+      healthResultLevel.dataset.level = level.toLowerCase().replace(' ', '-');
+      healthResultScore.textContent = `${score} ${score === 1 ? 'Point' : 'Points'} — ${level.toUpperCase()}`;
+      healthResultMessage.textContent = message;
+      healthResultWhatsapp.href = `https://wa.me/?text=${encodeURIComponent(whatsappMessage)}`;
+      healthResult.hidden = false;
+      healthResult.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    });
+
+    if (healthReset) {
+      healthReset.addEventListener('click', () => {
+        healthForm.reset();
+        healthResult.hidden = true;
+        healthForm.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      });
+    }
   }
 
   // ---------- Count-up stats ----------
