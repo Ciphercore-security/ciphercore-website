@@ -80,6 +80,6 @@ async function send(){var b=document.getElementById("send");b.disabled=true;b.te
 function done(saved,errorText){drawNav();var t=summary();if(saved)data={};main.innerHTML='<h2>'+ (saved?"Thank you, we have your answers":"Answers were not sent")+'</h2>'+ (saved?' <p class="ok">Your questionnaire was sent. We will be in touch shortly.</p>':'<p class="lead">'+esc(errorText||"We could not send your answers to Formspree.")+'</p><div class="row"><button type="button" id="copy">Copy answers</button><button type="button" id="dl" class="ghost">Download answers</button><button type="button" id="retry" class="ghost">Try sending again</button></div><textarea class="out" id="out" readonly>'+esc(t)+"</textarea>");if(!saved){document.getElementById("copy").onclick=function(){var o=document.getElementById("out");o.select();navigator.clipboard&&navigator.clipboard.writeText(t);this.textContent="Copied"};document.getElementById("dl").onclick=function(){var a=document.createElement("a");a.href="data:text/plain;charset=utf-8,"+encodeURIComponent(t);a.download="website-questionnaire.txt";a.click()};document.getElementById("retry").onclick=review}}
 render();
 </script>
-<script src="../js/holiday-effects.js?v=1"></script>
+<script src="holiday-effects.js?v=1"></script>
 </body>
 </html>
