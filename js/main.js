@@ -9,6 +9,26 @@
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  // ---------- "What we do" reveal motion ----------
+  const pillarsGrid = document.querySelector('.pillars-grid');
+  if (pillarsGrid) {
+    const pillars = pillarsGrid.querySelectorAll('.pillar');
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      pillarsGrid.classList.add('motion-ready');
+      const pillarsObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            pillarsObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+      pillars.forEach((pillar) => pillarsObserver.observe(pillar));
+    } else {
+      pillars.forEach((pillar) => pillar.classList.add('is-visible'));
+    }
+  }
+
   // ---------- Cloudflare Turnstile on Formspree forms ----------
   const contactForms = document.querySelectorAll('form[action^="https://formspree.io/"]');
   if (contactForms.length) {
