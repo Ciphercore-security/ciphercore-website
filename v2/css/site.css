@@ -66,6 +66,17 @@ a { color: inherit; text-decoration: none; }
 
 .holiday-season .snow-canvas { display: block; }
 .brand { position: relative; }
+.santa-hat {
+  display: none;
+  position: absolute;
+  top: -11px;
+  left: -7px;
+  width: 32px;
+  height: 27px;
+  z-index: 1;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
 
 /* ========== SECTIONS ========== */
 section {
