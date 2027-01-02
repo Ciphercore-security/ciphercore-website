@@ -205,7 +205,6 @@
   const healthResultLevel = document.getElementById('health-result-level');
   const healthResultScore = document.getElementById('health-result-score');
   const healthResultMessage = document.getElementById('health-result-message');
-  const healthResultWhatsapp = document.getElementById('health-result-whatsapp');
   const healthReset = document.getElementById('health-check-reset');
 
   if (healthForm && healthResult) {
@@ -221,27 +220,22 @@
       const score = answers.reduce((total, answer) => total + Number(answer.value), 0);
       let level;
       let message;
-      let whatsappMessage;
 
       if (score <= 1) {
         level = 'Low risk';
         message = "Well done! You're ahead of most SA businesses. Book a free refresher to stay safe.";
-        whatsappMessage = 'Hi CipherCore, I scored low risk on the free Cyber Health Check. I would like to book a free refresher.';
       } else if (score <= 3) {
         level = 'Medium risk';
         message = 'You have gaps hackers love. One click could cost you. Book a CipherCore Awareness Session.';
-        whatsappMessage = 'Hi CipherCore, I scored medium risk on the free Cyber Health Check. I would like to book a CipherCore Awareness Session.';
       } else {
         level = 'High risk';
         message = 'URGENT: Your business is exposed. Book a Free Risk Assessment with CipherCore this week.';
-        whatsappMessage = 'Hi CipherCore, I scored high risk on the free Cyber Health Check. I would like to book a Free Risk Assessment this week.';
       }
 
       healthResultLevel.textContent = `${level} · ${score} out of 5 points`;
       healthResultLevel.dataset.level = level.toLowerCase().replace(' ', '-');
       healthResultScore.textContent = `${score} ${score === 1 ? 'Point' : 'Points'} — ${level.toUpperCase()}`;
       healthResultMessage.textContent = message;
-      healthResultWhatsapp.href = `https://wa.me/27647611244?text=${encodeURIComponent(whatsappMessage)}`;
       healthResult.hidden = false;
       healthResult.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
     });

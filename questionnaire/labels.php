@@ -7,7 +7,7 @@ return [
   "years" => ["Your business", "Year started"],
   "name" => ["Contact", "Your full name"],
   "email" => ["Contact", "Email address"],
-  "phone" => ["Contact", "Phone or WhatsApp number"],
+  "phone" => ["Contact", "Phone number"],
   "address" => ["Contact", "Physical address"],
   "hours" => ["Contact", "Opening hours"],
   "social" => ["Contact", "Social media links"],
